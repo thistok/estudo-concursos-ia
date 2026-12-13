@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo para concursos com IA</title>
+<meta name="claude:search" content="Guia passo a passo, em português, para estudar para concursos públicos com inteligência artificial. Mostra como transformar o edital em lista de assuntos, guardar apostilas no Google Drive, conectar o Drive ao Claude e criar podcasts, flashcards, testes e vídeos no NotebookLM, com um concurso de procurador legislativo como exemplo. Tem botões que abrem o Claude com a dúvida já escrita e uma parte sobre o celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1c28);--ink:light-dark(#13212c,#e8eef3);--soft:light-dark(#4a5c69,#a9bccb);--deep:#0b3b5c;--pale:light-dark(#eaf2f8,#132a3a);--line:light-dark(#cbd9e4,#25445a);--hi:#ffd84a;--rust:#c8643b;--card:light-dark(#ffffff,#10283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;margin-top:1.2em}
+p,li{max-width:68ch}
+a{color:light-dark(#0b5d8f,#8fc8ee)}
+.hero{background:var(--deep);color:#fff}
+.hero a{color:#ffe17a}
+.hero p.lead{font-size:20px;color:#dce9f3}
+.flow{width:100%;height:auto;display:block;margin:18px 0 8px;background:#eaf2f8;border-radius:18px}
+.flow .lb{font:700 22px "Atkinson Hyperlegible",Inter,sans-serif;fill:#0b3b5c;text-anchor:middle}
+.flow .lw{font:700 18px Inter,sans-serif;fill:#fff;text-anchor:middle}
+.flow .lc{font:700 15px Inter,sans-serif;fill:#0b3b5c;text-anchor:middle}
+.flow .sh{fill:#0b3b5c;opacity:.15}
+.flow .arr path{fill:none;stroke:#c8643b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.legend li{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:16px}
+.legend b{display:block;color:#ffe17a}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);white-space:nowrap}
+nav.scroll a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:var(--pale);color:var(--ink)}
+.pale{background:var(--pale)}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.num{display:inline-block;text-align:center;line-height:46px;width:46px;height:46px;border-radius:50%;background:var(--hi);color:#13212c;font-weight:700;font-size:22px;margin-right:12px;vertical-align:middle}
+ol.do{padding-left:1.3em}ol.do li{margin:.45em 0}
+.tip{background:light-dark(#fff6cf,#3a3212);border-radius:12px;padding:12px 16px;margin:16px 0}
+.prompt{border:2px solid var(--deep);border-radius:14px;overflow:hidden;margin:18px 0;background:var(--card)}
+.ph{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;padding:10px 14px}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:16px/1.55 "Atkinson Hyperlegible",Inter,sans-serif;overflow-x:auto}
+button.copy{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--hi);color:#13212c;font:700 16px inherit;cursor:pointer}
+button.copy:focus-visible,.ask:focus-visible,nav a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.help{border-left:6px solid var(--rust);background:var(--card);border-radius:0 14px 14px 0;padding:12px 16px;margin:22px 0;box-shadow:0 1px 0 var(--line)}
+.help .hl{margin:0 0 8px;font-weight:700}
+.help .hn{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.ask{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 10px;margin:6px 0;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--pale)}
+.ask:hover{background:light-dark(#dbe9f3,#1a3a50)}
+.bot{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--rust);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:16px;margin:5px 0}
+.bt{background:var(--line);border-radius:6px;height:14px}.bt i{display:block;height:100%;border-radius:6px;background:var(--deep)}
+:root[data-theme=dark] .bt i{background:#8fc8ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bt i{background:#8fc8ee}}
+.bq{font-weight:700;text-align:right}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.box ol{padding-left:1.2em;margin:0}.box li{margin:.25em 0;font-size:16px}
+.small{font-size:15px;color:var(--soft)}
+.mock{margin:16px 0;max-width:520px}
+.mk-menu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;width:min(330px,100%);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.mk-i{padding:10px 12px;border-radius:8px;font-size:16px}.mk-i.on{background:var(--pale)}
+.tg{display:inline-block;vertical-align:middle;width:34px;height:20px;border-radius:10px;background:#2f89bf;position:relative;margin:0 6px}.tg i{position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.mk-box{display:flex;align-items:center;gap:10px;margin-top:8px;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.mk-plus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--rust);font-weight:700;color:var(--rust)}
+.mk-ph{flex:1;color:var(--soft)}.mk-send{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--rust);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0}.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:22px}.tree{padding-left:0}.tree li{font-size:16px;margin:4px 0;position:relative;padding-left:24px}
+.tree li::before{content:"";position:absolute;left:0;top:5px;width:13px;height:16px;border:2px solid var(--soft);border-radius:2px}
+.tree li.f::before{width:17px;height:13px;top:7px;border:0;border-radius:2px 5px 2px 2px;background:#2f89bf}.tree li.f{font-weight:700}.tree li.f li{font-weight:400}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.st b{display:block;font-size:19px}.st span{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.week div{background:var(--card);border-top:6px solid var(--deep);border-radius:10px;padding:12px}
+.week b{display:block}
+footer{background:var(--deep);color:#dce9f3}footer a{color:#ffe17a}footer li{font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#13212c;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;max-width:92vw;display:none;z-index:9}
+@media(max-width:700px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) 2.2em}.bar .bt{grid-column:1/-1;grid-row:2}}
+@media print{nav.scroll,button.copy,.toast,.hn{display:none}body{font-size:12.5pt}.band{padding:14pt 0}.prompt,.help,.box,.mock,.st{page-break-inside:avoid}h2{page-break-before:auto}.ask::after{content:" (abre o Claude)";font-size:10pt;color:#666}}
+@page{size:A4;margin:16mm 14mm}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<h1>Do edital ao podcast: estudar para concursos com o Claude e o NotebookLM</h1>
+<p class="lead">Em seis passos, você transforma o edital numa lista de assuntos, junta as suas apostilas e recebe áudios, cartões de revisão, testes e vídeos feitos só com o material do seu curso.</p>
+<svg class="flow" viewBox="0 0 960 300" role="img" aria-label="O caminho: edital, Google Drive, Claude e NotebookLM">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eef5"/></linearGradient></defs>
+<g class="arr"><path d="M205 140 H255"/><path d="M445 140 H495"/><path d="M685 140 H735"/>
+<path d="M248 132 l10 8 -10 8"/><path d="M488 132 l10 8 -10 8"/><path d="M728 132 l10 8 -10 8"/></g>
+<!-- edital -->
+<g transform="translate(40 40)"><ellipse cx="80" cy="212" rx="70" ry="9" class="sh"/>
+<path d="M30 10 h80 l30 30 v160 h-110z" fill="url(#g1)" stroke="#0b3b5c" stroke-width="3"/>
+<path d="M110 10 v30 h30" fill="#cfdde9" stroke="#0b3b5c" stroke-width="3"/>
+<rect x="46" y="58" width="78" height="14" rx="3" fill="#ffd84a"/>
+<g stroke="#0b3b5c" stroke-width="4" stroke-linecap="round"><path d="M48 92h74M48 110h60M48 128h70M48 146h52M48 164h66"/></g>
+<text x="85" y="248" class="lb">Edital</text></g>
+<!-- drive -->
+<g transform="translate(275 40)"><ellipse cx="85" cy="212" rx="78" ry="9" class="sh"/>
+<path d="M10 40 h60 l16 18 h74 v140 h-150z" fill="#1f6f9f"/>
+<path d="M10 74 h150 v124 h-150z" fill="#2f89bf"/>
+<rect x="30" y="20" width="70" height="90" rx="4" fill="#fff" stroke="#0b3b5c" stroke-width="2" transform="rotate(-8 65 65)"/>
+<rect x="62" y="16" width="70" height="90" rx="4" fill="#fff" stroke="#0b3b5c" stroke-width="2" transform="rotate(6 97 61)"/>
+<path d="M10 92 h150 v106 h-150z" fill="#2f89bf"/><path d="M10 92 h150" stroke="#8fc4e4" stroke-width="3"/>
+<text x="85" y="160" class="lw">Apostilas</text>
+<text x="85" y="248" class="lb">Google Drive</text></g>
+<!-- claude -->
+<g transform="translate(515 40)"><ellipse cx="85" cy="212" rx="78" ry="9" class="sh"/>
+<path d="M14 30 h142 a16 16 0 0 1 16 16 v96 a16 16 0 0 1 -16 16 h-90 l-30 30 v-30 h-22 a16 16 0 0 1 -16 -16 v-96 a16 16 0 0 1 16 -16z" fill="#c8643b"/>
+<g fill="#fff"><circle cx="58" cy="94" r="9"/><circle cx="86" cy="94" r="9"/><circle cx="114" cy="94" r="9"/></g>
+<text x="85" y="248" class="lb">Claude</text></g>
+<!-- notebooklm -->
+<g transform="translate(755 40)"><ellipse cx="85" cy="212" rx="78" ry="9" class="sh"/>
+<path d="M30 120 a55 55 0 0 1 110 0" fill="none" stroke="#0b3b5c" stroke-width="12" stroke-linecap="round"/>
+<rect x="18" y="112" width="30" height="62" rx="12" fill="#0b3b5c"/><rect x="122" y="112" width="30" height="62" rx="12" fill="#0b3b5c"/>
+<rect x="56" y="22" width="58" height="40" rx="6" fill="#ffd84a" stroke="#0b3b5c" stroke-width="3" transform="rotate(-10 85 42)"/>
+<text x="85" y="47" class="lc" transform="rotate(-10 85 42)">Q&amp;A</text>
+<g stroke="#c8643b" stroke-width="5" stroke-linecap="round"><path d="M70 150v-16M80 158v-32M90 154v-24M100 148v-12"/></g>
+<text x="85" y="248" class="lb">NotebookLM</text></g>
+</svg>
+<ul class="legend">
+<li><b>Passo 1</b>Edital vira lista de assuntos</li>
+<li><b>Passos 2 e 3</b>Apostilas no Drive, ligado ao Claude</li>
+<li><b>Passo 4</b>Claude cruza edital e apostilas</li>
+<li><b>Passo 5</b>NotebookLM faz áudio, cartões e testes</li>
+</ul>
+</div></header>
+
+<nav class="scroll" aria-label="Partes do guia"><a href="#passo1">1. Edital</a><a href="#passo2">2. Drive</a><a href="#passo3">3. Conectar</a><a href="#passo4">4. Claude</a><a href="#passo5">5. NotebookLM</a><a href="#celular">6. Celular</a><a href="#rotina">Rotina</a></nav>
+
+<section class="band"><div class="in">
+<h2>Antes de começar</h2>
+<p>Separe estas quatro coisas. O exemplo do guia é o concurso de <b>Procurador Legislativo da Câmara de Guarujá</b>, com edital publicado e inscrições abertas.</p>
+<ul class="need">
+<li><b>Uma conta Google</b><br>É o seu Gmail. Ela abre o Google Drive e o NotebookLM.</li>
+<li><b>O Claude pago</b><br>A sua assinatura já permite conectar o Google Drive. Entre em <a href="https://claude.ai">claude.ai</a>.</li>
+<li><b>As apostilas do curso</b><br>Em PDF, salvas no computador.</li>
+<li><b>O edital</b><br>Em PDF, baixado do site da banca.</li>
+</ul>
+<p class="tip">As telas desses programas mudam de vez em quando. Se um botão estiver com outro nome ou em outro lugar, use os botões de dúvida laranja: eles abrem o Claude com a pergunta pronta.</p>
+</div></section>
+
+<section class="band pale" id="passo1"><div class="in">
+<h2><span class="num">1</span>Transforme o edital numa lista de assuntos</h2>
+<div class="two"><div>
+<p>A parte que interessa do edital se chama <b>conteúdo programático</b>. Ela fica num anexo, quase sempre no final, separada por cargo.</p>
+<h3>No exemplo da Câmara de Guarujá</h3>
+<p>O exemplo é o concurso de <b>Procurador Legislativo da Câmara Municipal de Guarujá</b>, da banca Vunesp. Ele é o de maior salário entre os concursos com edital publicado na lista que separamos: <b>R$ 17.868,00 por 20 horas semanais</b>, com 1 vaga e cadastro de reserva. Exige bacharelado em Direito e OAB definitiva.</p>
+<ol class="do">
+<li>Abra a <a href="https://www.vunesp.com.br/CGRJ2501">página do concurso na Vunesp</a>, procure <b>Editais e Documentos</b> e baixe o edital em PDF.</li>
+<li>Abra o Claude em <a href="https://claude.ai/new">claude.ai/new</a>.</li>
+<li>Arraste o PDF do edital para a caixa de mensagem, ou clique no <b>+</b> e escolha enviar um arquivo do computador.</li>
+<li>Clique em <b>Copiar texto</b> no quadro abaixo, cole na caixa de mensagem (Ctrl+V) e envie.</li>
+</ol>
+<p class="tip"><b>Inscrições até 04/01/2027, às 23h59</b>, só pelo site da Vunesp. A taxa é de R$ 115,00, com boleto até 05/01/2027, e a prova será em 07/03/2027, em Guarujá.</p>
+</div><div>
+<div class="prompt"><div class="ph"><b>Pedido 1: extrair o conteúdo programático</b><button type="button" class="copy" data-for="p1">Copiar texto</button></div><pre id="p1">Anexei o edital do Concurso Público nº 01/2026 da Câmara Municipal de Guarujá (banca Vunesp). Quero estudar para o cargo de Procurador Legislativo. Por favor:
+1. Encontre no edital o conteúdo programático desse cargo (normalmente fica num anexo no final).
+2. Monte uma lista organizada por matéria, com os assuntos numerados exatamente como estão no edital.
+3. Diga quantas questões tem cada parte da prova objetiva. Se as matérias específicas forem cobradas juntas, me avise.
+4. Explique como é a prova prático-profissional (a peça processual) e como ela é corrigida.
+5. No fim, liste a banca, as datas, a taxa e o salário que o edital informa.
+Não invente nada que não esteja no edital. Se alguma parte estiver ilegível, me avise.</pre></div>
+</div></div>
+<h3>Como é a prova de Procurador Legislativo</h3>
+<p>No mesmo dia, uma prova objetiva de manhã e uma peça processual à tarde.</p>
+<div class="two"><div>
+<p><b>Prova objetiva: 80 questões, 4 horas</b></p>
+<div class="bar"><span class="bn">Língua Portuguesa</span><span class="bt"><i style="width:6.25%"></i></span><span class="bq">5</span></div>
+<div class="bar"><span class="bn">Conhecimentos Específicos</span><span class="bt"><i style="width:93.75%"></i></span><span class="bq">75</span></div>
+<p class="small">As 75 questões específicas vêm juntas, sem número por matéria. Elas cobrem:</p>
+<ul class="chips"><li>Direito Constitucional</li><li>Direito Administrativo</li><li>Direito Tributário e Financeiro</li><li>Direito Processual Civil</li><li>Direito do Trabalho e Processual do Trabalho</li><li>Direito Civil e Empresarial</li><li>Direitos Difusos e Coletivos</li><li>Direito Eleitoral</li></ul>
+</div><div>
+<p><b>Prova prático-profissional: 1 peça processual, 2 horas</b></p>
+<p>Escrita à mão, vale de 0 a 60 pontos, e é preciso tirar pelo menos 30. Avalia conhecimento jurídico, técnica processual, redação e argumentação.</p>
+</div></div>
+<h3>Um pedaço da lista: Direito Constitucional</h3>
+<div class="box"><ol><li>Estado: origem, formação, conceito, elementos, formas e sistemas de governo</li><li>Controle de constitucionalidade: difuso e concentrado, súmula vinculante, repercussão geral, ADI, ADC, ADO, ADPF, controle estadual, mandado de injunção e mandado de segurança</li><li>Eficácia e aplicabilidade das normas constitucionais</li><li>Organização do Estado: federação, União, Estados, Municípios, Distrito Federal, competências, regiões metropolitanas e intervenção</li><li>Poder Legislativo nas esferas federal, estadual, municipal e distrital</li><li>Processo legislativo e espécies normativas; fiscalização pelo Legislativo e pelos Tribunais de Contas</li><li>Poder Executivo: atribuições, posse, mandato, vacância e impedimentos</li><li>Poder Judiciário: jurisdição e órgãos</li><li>Direitos e garantias fundamentais; nacionalidade; direitos políticos e inelegibilidades (Ficha Limpa); partidos políticos</li><li>Ordem social</li><li>Ordem econômica e financeira; políticas urbana e agrícola</li><li>Administração Pública: princípios constitucionais e servidor público</li></ol></div>
+<p class="small">Resumo dos itens do Anexo II do edital nº 01/2026. A lista completa, com a redação oficial, está no edital.</p>
+<p class="tip"><b>Concurso para ficar de olho: Receita Federal.</b> É um concurso muito bom que ainda não tem edital. Em 27/11/2026 a Receita divulgou uma <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico/auditor-fiscal-conteudo-programatico-retificado.pdf">versão provisória do conteúdo programático de Auditor-Fiscal</a>. Quando o edital sair, é só repetir este passo com ele.</p>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=Como%20encontro%20o%20conte%C3%BAdo%20program%C3%A1tico%20dentro%20de%20um%20edital%20de%20concurso%20em%20PDF%3F%20Sou%20iniciante%20em%20inform%C3%A1tica%2C%20me%20explique%20passo%20a%20passo." target="_blank" rel="noopener" data-q="Como encontro o conteúdo programático dentro de um edital de concurso em PDF? Sou iniciante em informática, me explique passo a passo."><span class="bot" aria-hidden="true">?</span><span>Como encontro o conteúdo programático dentro de um edital de concurso em PDF? Sou iniciante em informática, me explique passo a passo.</span></a><a class="ask" href="https://claude.ai/new?q=Como%20envio%20um%20arquivo%20PDF%20numa%20conversa%20do%20Claude%20pelo%20computador%3F%20Me%20explique%20passo%20a%20passo." target="_blank" rel="noopener" data-q="Como envio um arquivo PDF numa conversa do Claude pelo computador? Me explique passo a passo."><span class="bot" aria-hidden="true">?</span><span>Como envio um arquivo PDF numa conversa do Claude pelo computador? Me explique passo a passo.</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band" id="passo2"><div class="in">
+<h2><span class="num">2</span>Guarde as apostilas numa pasta do Google Drive</h2>
+<div class="two"><div>
+<ol class="do">
+<li>Abra <a href="https://drive.google.com">drive.google.com</a> e entre com o seu Gmail.</li>
+<li>Clique em <b>Novo</b>, no canto de cima à esquerda, e crie uma pasta chamada <b>Concurso Câmara de Guarujá</b>.</li>
+<li>Abra a pasta. Dentro dela, crie uma pasta para cada matéria, como <b>Direito Constitucional</b>.</li>
+<li>Dentro de cada pasta de matéria, clique em <b>Novo</b> e depois em <b>Upload de arquivo</b>. Escolha as apostilas daquela matéria. Você também pode arrastar os PDFs direto para a janela do Drive.</li>
+<li>Guarde também o edital em PDF na pasta principal.</li>
+</ol>
+<p class="tip">Dê nomes claros aos arquivos, como <b>Dir Constitucional - Aula 01.pdf</b>. Assim o Claude consegue dizer em qual aula está cada assunto.</p>
+</div>
+<div class="box" aria-label="Exemplo de organização das pastas"><p><b>Como fica organizado</b></p>
+<ul class="tree"><li class="f">Concurso Câmara de Guarujá<ul><li>Edital 2026.pdf</li><li class="f">Direito Constitucional<ul><li>Dir Constitucional - Aula 01.pdf</li><li>Dir Constitucional - Aula 02.pdf</li></ul></li><li class="f">Direito Administrativo</li><li class="f">Processo Civil</li></ul></li></ul></div></div>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=Como%20crio%20uma%20pasta%20no%20Google%20Drive%20pelo%20computador%20e%20envio%20v%C3%A1rios%20arquivos%20PDF%20para%20ela%3F%20Sou%20iniciante%2C%20me%20explique%20passo%20a%20passo." target="_blank" rel="noopener" data-q="Como crio uma pasta no Google Drive pelo computador e envio vários arquivos PDF para ela? Sou iniciante, me explique passo a passo."><span class="bot" aria-hidden="true">?</span><span>Como crio uma pasta no Google Drive pelo computador e envio vários arquivos PDF para ela? Sou iniciante, me explique passo a passo.</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band pale" id="passo3"><div class="in">
+<h2><span class="num">3</span>Conecte o Google Drive ao Claude</h2>
+<p>Você faz isso uma vez só. Depois, o Claude consegue procurar e ler as apostilas no seu Drive.</p>
+<div class="two"><div>
+<h3>Ligar a conexão (uma vez)</h3>
+<ol class="do">
+<li>No Claude, abra <a href="https://claude.ai/customize/connectors">Personalizar &gt; Conectores</a>.</li>
+<li>Encontre <b>Google Drive</b> na lista e clique para conectar.</li>
+<li>O Google pede para você entrar na sua conta. Entre com o mesmo Gmail das apostilas e aceite as permissões.</li>
+<li>Pronto: o Google Drive aparece como conectado, e o botão passa a oferecer <b>Desconectar</b>.</li>
+</ol>
+<h3>Usar em cada conversa</h3>
+<ol class="do">
+<li>Na conversa, clique no <b>+</b> no canto de baixo, à esquerda, da caixa de mensagem.</li>
+<li>Passe o mouse em <b>Conectores</b> e deixe o <b>Google Drive</b> ligado.</li>
+<li>Se quiser apontar um arquivo específico, use <b>+ &gt; Adicionar do Google Drive</b> e procure pelo nome.</li>
+<li>Na primeira vez que o Claude for olhar o Drive, ele pode pedir sua autorização. Pode permitir.</li>
+</ol>
+</div><div>
+<figure class="mock" aria-label="Ilustração da caixa de mensagem do Claude com o menu do botão +">
+<div class="mk-menu"><div class="mk-i">Adicionar do Google Drive</div><div class="mk-i on">Conectores <span class="tg"><i></i></span> Google Drive</div><div class="mk-i">Enviar arquivo do computador</div></div>
+<div class="mk-box"><span class="mk-plus">+</span><span class="mk-ph">Escreva sua mensagem…</span><span class="mk-send">↑</span></div>
+<figcaption>Ilustração simplificada, não é a tela real. O botão + fica no canto de baixo, à esquerda, da caixa onde você escreve.</figcaption></figure>
+<p class="tip"><b>Se a conexão não funcionar:</b> você pode simplesmente arrastar os PDFs das apostilas para a conversa, como fez com o edital. Mande uma matéria por vez para não ficar pesado.</p>
+<p class="small">O Claude lê o texto dos arquivos, mas não as imagens dentro deles. Apostilas muito grandes podem ser lidas só em parte: nesse caso, divida em PDFs menores.</p>
+</div></div>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=Como%20conecto%20o%20meu%20Google%20Drive%20ao%20Claude%3F%20Sou%20iniciante%2C%20me%20explique%20passo%20a%20passo%20com%20o%20nome%20de%20cada%20bot%C3%A3o." target="_blank" rel="noopener" data-q="Como conecto o meu Google Drive ao Claude? Sou iniciante, me explique passo a passo com o nome de cada botão."><span class="bot" aria-hidden="true">?</span><span>Como conecto o meu Google Drive ao Claude? Sou iniciante, me explique passo a passo com o nome de cada botão.</span></a><a class="ask" href="https://claude.ai/new?q=O%20Claude%20diz%20que%20n%C3%A3o%20consegue%20ver%20os%20meus%20arquivos%20do%20Google%20Drive.%20O%20que%20eu%20devo%20conferir%3F" target="_blank" rel="noopener" data-q="O Claude diz que não consegue ver os meus arquivos do Google Drive. O que eu devo conferir?"><span class="bot" aria-hidden="true">?</span><span>O Claude diz que não consegue ver os meus arquivos do Google Drive. O que eu devo conferir?</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band" id="passo4"><div class="in">
+<h2><span class="num">4</span>Peça ao Claude para cruzar o edital com as apostilas</h2>
+<p>Na mesma conversa do Passo 1, onde já está a lista de assuntos, cole o pedido abaixo. O Claude vai dizer onde cada assunto está nas apostilas, o que está faltando, e vai escrever os pedidos prontos para o NotebookLM.</p>
+<div class="two"><div>
+<div class="prompt"><div class="ph"><b>Pedido 2: cruzar edital e apostilas</b><button type="button" class="copy" data-for="p2">Copiar texto</button></div><pre id="p2">Use o meu Google Drive. Procure a pasta &quot;Concurso Câmara de Guarujá&quot; e as apostilas que estão dentro dela.
+Use também a lista de assuntos do edital que está nesta conversa.
+Vamos trabalhar uma matéria por vez. Comece por Direito Constitucional:
+1. Para cada assunto do edital, diga em qual apostila (nome do arquivo) e em qual aula ou página ele aparece.
+2. Liste os assuntos do edital que você não encontrou em nenhuma apostila.
+3. Sugira uma ordem de estudo e explique o motivo em uma frase.
+4. Escreva, prontos para eu copiar e colar no NotebookLM (Gemini Notebook), em português do Brasil, quatro pedidos curtos, com até 5 linhas cada:
+   a) para o Resumo em Áudio (podcast), focado nos assuntos do edital;
+   b) para os cartões didáticos (flashcards), com perguntas de lei seca e conceitos;
+   c) para o teste (questões de múltipla escolha com 5 alternativas), no estilo da banca Vunesp;
+   d) para o Resumo em Vídeo, explicando os assuntos mais difíceis.
+5. Sugira como treinar a peça processual da prova prático-profissional usando as apostilas.
+Use só o que estiver nas apostilas e no edital. Quando precisar de algo de fora, me avise.</pre></div>
+</div><div>
+<h3>O que você recebe de volta</h3>
+<table><thead><tr><th>Assunto do edital</th><th>Onde está</th></tr></thead><tbody>
+<tr><td>Controle de constitucionalidade</td><td>Dir Constitucional - Aula 03, p. 5 a 40</td></tr>
+<tr><td>Processo legislativo</td><td>Dir Constitucional - Aula 05</td></tr>
+<tr><td>Inelegibilidades (Ficha Limpa)</td><td>Não encontrado nas apostilas</td></tr>
+</tbody></table>
+<p class="small">Exemplo inventado, só para mostrar o formato da resposta.</p>
+<p>Depois vêm os quatro pedidos para o NotebookLM. Copie cada um e guarde num bloco de notas, ou deixe a conversa aberta. Quando terminar uma matéria, escreva: <b>“Agora faça o mesmo para Direito Administrativo.”</b></p>
+</div></div>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=O%20que%20%C3%A9%20um%20prompt%20e%20como%20eu%20copio%20e%20colo%20um%20texto%20no%20computador%3F%20Me%20explique%20de%20um%20jeito%20simples." target="_blank" rel="noopener" data-q="O que é um prompt e como eu copio e colo um texto no computador? Me explique de um jeito simples."><span class="bot" aria-hidden="true">?</span><span>O que é um prompt e como eu copio e colo um texto no computador? Me explique de um jeito simples.</span></a><a class="ask" href="https://claude.ai/new?q=Como%20pe%C3%A7o%20ao%20Claude%20para%20comparar%20a%20lista%20de%20assuntos%20de%20um%20edital%20com%20as%20minhas%20apostilas%20do%20Google%20Drive%3F" target="_blank" rel="noopener" data-q="Como peço ao Claude para comparar a lista de assuntos de um edital com as minhas apostilas do Google Drive?"><span class="bot" aria-hidden="true">?</span><span>Como peço ao Claude para comparar a lista de assuntos de um edital com as minhas apostilas do Google Drive?</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band pale" id="passo5"><div class="in">
+<h2><span class="num">5</span>Crie áudios, cartões, testes e vídeos no NotebookLM</h2>
+<p>O NotebookLM, do Google, mudou de nome em julho de 2026 e agora se chama <b>Gemini Notebook</b>. É o mesmo programa e é gratuito para começar. Ele só usa os arquivos que você colocar nele, por isso as respostas saem do seu material.</p>
+<div class="two"><div>
+<h3>Montar o caderno de uma matéria</h3>
+<ol class="do">
+<li>Abra <a href="https://notebook.google.com">notebook.google.com</a> e entre com o seu Gmail.</li>
+<li>Clique em <b>Criar novo notebook</b>. Faça um notebook por matéria, como <b>Direito Constitucional</b>.</li>
+<li>Na hora de adicionar fontes, escolha <b>Google Drive</b> e marque as apostilas daquela matéria. Pode adicionar várias de uma vez.</li>
+</ol>
+<h3>Gerar cada material, no painel Estúdio</h3>
+<ol class="do">
+<li><b>Resumo em Áudio:</b> clique no lápis ao lado para personalizar. Deixe o formato <b>Deep Dive</b>, escolha o idioma <b>Português (Brasil)</b> e cole o pedido (a) do Claude. Fica pronto em alguns minutos.</li>
+<li><b>Cartões didáticos e Testes:</b> clique no lápis, escolha a dificuldade (fácil, média ou difícil) e cole o pedido (b) ou (c). Depois de pronto, dá para pedir menos ou mais cartões e questões.</li>
+<li><b>Resumo em Vídeo:</b> escolha o formato <b>Explicação</b>, idioma <b>Português (Brasil)</b>, e cole o pedido (d). O vídeo pode levar mais de 30 minutos: pode fechar e voltar depois.</li>
+<li>Para ouvir o áudio fora do computador, use o botão de baixar ou o aplicativo do celular (Passo 6).</li>
+</ol>
+</div><div>
+<div class="studio"><div class="st"><b>Resumo em Áudio</b><span>Um podcast com duas vozes conversando sobre a matéria. Bom para ouvir no carro ou caminhando.</span></div><div class="st"><b>Resumo em Vídeo</b><span>Um vídeo curto com slides narrados. O formato Explicação aceita português do Brasil.</span></div><div class="st"><b>Cartões didáticos</b><span>Os flashcards: pergunta de um lado, resposta do outro.</span></div><div class="st"><b>Testes</b><span>Questões de múltipla escolha, com explicação e a página da apostila.</span></div></div>
+<p class="small">Cada arquivo pode ter até 500 mil palavras ou 200 MB. Na versão gratuita, cada notebook aceita até 50 fontes, o que cabe com folga numa matéria.</p>
+</div></div>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=Como%20crio%20um%20notebook%20no%20Gemini%20Notebook%20%28antigo%20NotebookLM%29%20e%20adiciono%20PDFs%20do%20meu%20Google%20Drive%20como%20fontes%3F%20Sou%20iniciante%2C%20me%20explique%20passo%20a%20passo." target="_blank" rel="noopener" data-q="Como crio um notebook no Gemini Notebook (antigo NotebookLM) e adiciono PDFs do meu Google Drive como fontes? Sou iniciante, me explique passo a passo."><span class="bot" aria-hidden="true">?</span><span>Como crio um notebook no Gemini Notebook (antigo NotebookLM) e adiciono PDFs do meu Google Drive como fontes? Sou iniciante, me explique passo a passo.</span></a><a class="ask" href="https://claude.ai/new?q=Como%20gero%20um%20Resumo%20em%20%C3%81udio%20em%20portugu%C3%AAs%20no%20Gemini%20Notebook%20%28antigo%20NotebookLM%29%20e%20baixo%20o%20arquivo%20para%20ouvir%20depois%3F" target="_blank" rel="noopener" data-q="Como gero um Resumo em Áudio em português no Gemini Notebook (antigo NotebookLM) e baixo o arquivo para ouvir depois?"><span class="bot" aria-hidden="true">?</span><span>Como gero um Resumo em Áudio em português no Gemini Notebook (antigo NotebookLM) e baixo o arquivo para ouvir depois?</span></a><a class="ask" href="https://claude.ai/new?q=Como%20fa%C3%A7o%20flashcards%20e%20testes%20de%20m%C3%BAltipla%20escolha%20no%20Gemini%20Notebook%20%28antigo%20NotebookLM%29%20a%20partir%20das%20minhas%20apostilas%3F" target="_blank" rel="noopener" data-q="Como faço flashcards e testes de múltipla escolha no Gemini Notebook (antigo NotebookLM) a partir das minhas apostilas?"><span class="bot" aria-hidden="true">?</span><span>Como faço flashcards e testes de múltipla escolha no Gemini Notebook (antigo NotebookLM) a partir das minhas apostilas?</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band" id="celular"><div class="in">
+<h2><span class="num">6</span>Use no celular para ouvir e revisar</h2>
+<p>Monte tudo no computador, que é mais fácil, e use o celular para ouvir os áudios e revisar. O aplicativo do celular ainda não tem todas as funções do site.</p>
+<div class="studio">
+<div class="st"><b>Gemini Notebook</b><span>Antes chamado NotebookLM. Procure por “Gemini Notebook” na App Store ou na Play Store e entre com o seu Gmail. Os seus notebooks aparecem lá. O áudio continua tocando com a tela desligada, e dá para ouvir sem internet depois de baixar.</span></div>
+<div class="st"><b>Claude</b><span>Procure por “Claude” (da Anthropic) e entre com a mesma conta. As conversas do computador aparecem no celular, e o Google Drive conectado também funciona lá.</span></div>
+<div class="st"><b>Google Drive</b><span>Mostra as suas pastas e apostilas. Bom para ler um trecho no caminho ou conferir se um arquivo subiu.</span></div>
+</div>
+<p class="tip">Dica para o dia a dia: abra o Gemini Notebook, entre no notebook da matéria, toque no Resumo em Áudio e deixe tocando enquanto caminha ou dirige. À noite, faça 10 minutos de cartões didáticos.</p>
+<aside class="help"><p class="hl">Ficou com dúvida? Clique numa pergunta e o Claude abre com ela pronta.</p><a class="ask" href="https://claude.ai/new?q=Como%20ou%C3%A7o%20os%20Resumos%20em%20%C3%81udio%20do%20Gemini%20Notebook%20%28antigo%20NotebookLM%29%20no%20celular%2C%20inclusive%20sem%20internet%3F" target="_blank" rel="noopener" data-q="Como ouço os Resumos em Áudio do Gemini Notebook (antigo NotebookLM) no celular, inclusive sem internet?"><span class="bot" aria-hidden="true">?</span><span>Como ouço os Resumos em Áudio do Gemini Notebook (antigo NotebookLM) no celular, inclusive sem internet?</span></a><a class="ask" href="https://claude.ai/new?q=Como%20instalo%20o%20aplicativo%20do%20Claude%20no%20celular%20e%20entro%20com%20a%20mesma%20conta%20do%20computador%3F" target="_blank" rel="noopener" data-q="Como instalo o aplicativo do Claude no celular e entro com a mesma conta do computador?"><span class="bot" aria-hidden="true">?</span><span>Como instalo o aplicativo do Claude no celular e entro com a mesma conta do computador?</span></a><p class="hn">Se a pergunta não aparecer escrita no Claude, clique na caixa de mensagem e aperte Ctrl+V: ela já foi copiada para você.</p></aside>
+</div></section>
+
+<section class="band pale" id="rotina"><div class="in">
+<h2>Uma rotina simples por matéria</h2>
+<div class="week">
+<div><b>Dia 1</b>Ler a apostila e ouvir o Resumo em Áudio</div>
+<div><b>Dia 2</b>Assistir ao Resumo em Vídeo dos pontos difíceis</div>
+<div><b>Dia 3</b>Fazer os cartões didáticos</div>
+<div><b>Dia 4</b>Fazer o teste e anotar os erros</div>
+<div><b>Dia 5</b>Perguntar ao Claude sobre os erros e revisar</div>
+</div>
+<p>Reserve também um tempo por semana para treinar a peça processual, com o roteiro que o Claude sugeriu no Passo 4. Quando sair o edital da Receita Federal, refaça o Passo 1 com ele: o resto do caminho é igual.</p>
+</div></section>
+
+<footer class="band"><div class="in">
+<p><b>Onde as informações foram conferidas, em 13/12/2026</b></p>
+<ul>
+<li><a href="https://claude.com/docs/connectors/google/drive">Claude: conector do Google Drive</a> e <a href="https://claude.com/docs/connectors/getting-started">como usar conectores</a></li>
+<li><a href="https://support.google.com/notebooklm/answer/16212820?hl=pt-BR">Gemini Notebook: Resumo em Áudio</a>, <a href="https://support.google.com/gemininotebook/answer/16454555">Resumo em Vídeo</a> e <a href="https://support.google.com/gemininotebook/answer/16958963">cartões didáticos e testes</a></li>
+<li><a href="https://support.google.com/drive/answer/2424368?hl=pt-BR">Google Drive: enviar arquivos</a></li>
+<li><a href="https://www.vunesp.com.br/CGRJ2501">Vunesp: concurso de Procurador Legislativo da Câmara de Guarujá</a></li>
+<li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico/auditor-fiscal-conteudo-programatico-retificado.pdf">Receita Federal: conteúdo programático provisório de Auditor-Fiscal</a></li>
+</ul>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>{
+const t=document.getElementById('toast');let tm;
+const say=m=>{t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',5000)};
+const cp=s=>navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject();
+document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
+  const s=document.getElementById(b.dataset.for).textContent;
+  cp(s).then(()=>say('Texto copiado. Agora clique na caixa de mensagem e aperte Ctrl+V.')).catch(()=>say('Não consegui copiar. Selecione o texto com o mouse e use Ctrl+C.'));
+}));
+document.querySelectorAll('a.ask').forEach(a=>a.addEventListener('click',()=>{
+  cp(a.dataset.q).then(()=>say('Pergunta copiada. Se ela não aparecer no Claude, cole com Ctrl+V.')).catch(()=>{});
+}));
+}</script>
+</body></html>
